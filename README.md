@@ -41,14 +41,32 @@ limitations under the License.
 
 <!-- /.intro -->
 
+<section class="installation">
 
+## Installation
+
+```bash
+npm install @stdlib/blas-base-ndarray-strsv
+```
+
+Alternatively,
+
+-   To load the package in a website via a `script` tag without installation and bundlers, use the [ES Module][es-module] available on the [`esm`][esm-url] branch (see [README][esm-readme]).
+-   If you are using Deno, visit the [`deno`][deno-url] branch (see [README][deno-readme] for usage intructions).
+-   For use in Observable, or in browser/node environments, use the [Universal Module Definition (UMD)][umd] build available on the [`umd`][umd-url] branch (see [README][umd-readme]).
+
+The [branches.md][branches-url] file summarizes the available branches and displays a diagram illustrating their relationships.
+
+To view installation and usage instructions specific to each branch build, be sure to explicitly navigate to the respective README files on each branch, as linked to above.
+
+</section>
 
 <section class="usage">
 
 ## Usage
 
 ```javascript
-import strsv from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-ndarray-strsv@esm/index.mjs';
+var strsv = require( '@stdlib/blas-base-ndarray-strsv' );
 ```
 
 #### strsv( arrays )
@@ -58,25 +76,19 @@ Solves one of the systems of equations `A*x = b` or `A^T*x = b`, where `b` and `
 <!-- eslint-disable max-len -->
 
 ```javascript
-import Float32Matrix from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-matrix-float32@esm/index.mjs';
-import Float32Vector from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-vector-float32@esm/index.mjs';
-import scalar2ndarray from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-from-scalar@esm/index.mjs';
-import resolveTriangle from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-matrix-triangle-resolve-enum@esm/index.mjs';
-import resolveTranspose from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-transpose-operation-resolve-enum@esm/index.mjs';
-import resolveDiagonal from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-diagonal-type-resolve-enum@esm/index.mjs';
+var Float32Matrix = require( '@stdlib/ndarray-matrix-float32' );
+var Float32Vector = require( '@stdlib/ndarray-vector-float32' );
+var Int32Tensor0D = require( '@stdlib/ndarray-tensor0d-int32' );
+var resolveTriangle = require( '@stdlib/blas-base-matrix-triangle-resolve-enum' );
+var resolveTranspose = require( '@stdlib/blas-base-transpose-operation-resolve-enum' );
+var resolveDiagonal = require( '@stdlib/blas-base-diagonal-type-resolve-enum' );
 
 var A = new Float32Matrix( [ [ 1.0, 2.0, 3.0 ], [ 0.0, 4.0, 5.0 ], [ 0.0, 0.0, 6.0 ] ] );
 var x = new Float32Vector( [ 1.0, 2.0, 3.0 ] );
 
-var uplo = scalar2ndarray( resolveTriangle( 'upper' ), {
-    'dtype': 'int32'
-});
-var trans = scalar2ndarray( resolveTranspose( 'no-transpose' ), {
-    'dtype': 'int32'
-});
-var diag = scalar2ndarray( resolveDiagonal( 'non-unit' ), {
-    'dtype': 'int32'
-});
+var uplo = new Int32Tensor0D( resolveTriangle( 'upper' ) );
+var trans = new Int32Tensor0D( resolveTranspose( 'no-transpose' ) );
+var diag = new Int32Tensor0D( resolveDiagonal( 'non-unit' ) );
 
 var out = strsv( [ A, x, uplo, trans, diag ] );
 // x => <ndarray>[ -0.25, -0.125, 0.5 ]
@@ -113,21 +125,16 @@ The function has the following parameters:
 
 <!-- eslint no-undef: "error" -->
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<body>
-<script type="module">
-
-import discreteUniform from 'https://cdn.jsdelivr.net/gh/stdlib-js/random-discrete-uniform@esm/index.mjs';
-import zeros from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-zeros@esm/index.mjs';
-import scalar2ndarray from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-from-scalar@esm/index.mjs';
-import resolveTriangle from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-matrix-triangle-resolve-enum@esm/index.mjs';
-import resolveTranspose from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-transpose-operation-resolve-enum@esm/index.mjs';
-import resolveDiagonal from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-diagonal-type-resolve-enum@esm/index.mjs';
-import striu from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-ext-base-ndarray-striu@esm/index.mjs';
-import ndarray2array from 'https://cdn.jsdelivr.net/gh/stdlib-js/ndarray-to-array@esm/index.mjs';
-import strsv from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-ndarray-strsv@esm/index.mjs';
+```javascript
+var discreteUniform = require( '@stdlib/random-discrete-uniform' );
+var zeros = require( '@stdlib/ndarray-zeros' );
+var Int32Tensor0D = require( '@stdlib/ndarray-tensor0d-int32' );
+var resolveTriangle = require( '@stdlib/blas-base-matrix-triangle-resolve-enum' );
+var resolveTranspose = require( '@stdlib/blas-base-transpose-operation-resolve-enum' );
+var resolveDiagonal = require( '@stdlib/blas-base-diagonal-type-resolve-enum' );
+var striu = require( '@stdlib/blas-ext-base-ndarray-striu' );
+var ndarray2array = require( '@stdlib/ndarray-to-array' );
+var strsv = require( '@stdlib/blas-base-ndarray-strsv' );
 
 var opts = {
     'dtype': 'float32'
@@ -140,21 +147,15 @@ var M = discreteUniform( [ 3, 3 ], 1, 10, opts );
 var A = zeros( [ 3, 3 ], opts );
 var x = discreteUniform( [ 3 ], 0, 10, opts );
 
-var uplo = scalar2ndarray( resolveTriangle( 'upper' ), eopts );
-var trans = scalar2ndarray( resolveTranspose( 'no-transpose' ), eopts );
-var diag = scalar2ndarray( resolveDiagonal( 'non-unit' ), eopts );
+var uplo = new Int32Tensor0D( resolveTriangle( 'upper' ) );
+var trans = new Int32Tensor0D( resolveTranspose( 'no-transpose' ) );
+var diag = new Int32Tensor0D( resolveDiagonal( 'non-unit' ) );
 
-var k = scalar2ndarray( 0, {
-    'dtype': 'generic'
-});
+var k = new Int32Tensor0D( 0 );
 striu( [ M, A, k ] );
 
 var out = strsv( [ A, x, uplo, trans, diag ] );
 console.log( ndarray2array( out ) );
-
-</script>
-</body>
-</html>
 ```
 
 </section>
@@ -178,7 +179,7 @@ console.log( ndarray2array( out ) );
 
 ## Notice
 
-This package is part of [stdlib][stdlib], a standard library with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
+This package is part of [stdlib][stdlib], a standard library for JavaScript and Node.js, with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
 
 For more information on the project, filing bug reports and feature requests, and guidance on how to develop [stdlib][stdlib], see the main project [repository][stdlib].
 
